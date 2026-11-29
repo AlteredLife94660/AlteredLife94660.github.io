@@ -12,28 +12,12 @@
       content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;
                script-src 'self';
                style-src 'self' https://fonts.googleapis.com;
-               font-src https://fonts.gstatic.com>
+               font-src https://fonts.gstatic.com">
 
 <title>{{ page.title }} - {{ site.title }}</title>
 
-<!-- Prevent Flash of User Theme -->
-<script>
-  const savedFontSize = localStorage.getItem('fontSize');
-  const savedFontSelect = localStorage.getItem('fontSelect');
-  const savedThemeColor = localStorage.getItem('themeColor');
-  const savedThemeColor2 = localStorage.getItem('themeColor2');
-  const savedTheme = localStorage.getItem('theme');
-
-  if (savedFontSize) document.documentElement.style.fontSize = savedFontSize + 'px';
-  if (savedFontSelect) document.documentElement.style.setProperty('--font-family-main', savedFontSelect);
-  if (savedThemeColor) document.documentElement.style.setProperty('--color-primary', savedThemeColor);
-  if (savedThemeColor2) document.documentElement.style.setProperty('--color-secondary', savedThemeColor2);
-  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
-</script>
-
 <!-- Fonts -->
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
-<link href="https://cdn.jsdelivr.net/gh/antijingoist/open-dyslexic/open-dyslexic.css" rel="stylesheet">
 
 <!-- Styles -->
 <link rel="stylesheet" href="{{ '/assets/css/variables.css' | relative_url }}">
@@ -41,6 +25,9 @@
 <link rel="stylesheet" href="{{ '/assets/css/sidebar.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/calendar.css' | relative_url }}">
+{% if page.url == '/calendar-upgrade' %}
+<link rel="stylesheet" href="{{ '/assets/css/calendar_upgrade.css' | relative_url }}">
+{% endif %}
 {% if page.url == '/donations' %}
 <link rel="stylesheet" href="{{ '/assets/css/donations.css' | relative_url }}">
 {% endif %}
@@ -65,6 +52,7 @@
         <li><a href="{{ '/about' | relative_url }}" class="sidebar__nav-link">About</a></li>
         <li><a href="{{ '/services' | relative_url }}" class="sidebar__nav-link">Services</a></li>
         <li><a href="{{ '/calendar' | relative_url }}" class="sidebar__nav-link">Calendar</a></li>
+        <li><a href="{{ '/calendar-upgrade' | relative_url }}" class="sidebar__nav-link">Shared Calendar</a></li>
         <li><a href="{{ '/worldbuilding' | relative_url }}" class="sidebar__nav-link">World Building</a></li>
         <li><a href="{{ '/donations' | relative_url }}" class="sidebar__nav-link">Donations</a></li>
       </ul>
@@ -138,6 +126,7 @@
 {% if page.url == '/blogs' %}
 <script src="{{ '/assets/js/blogs.js' | relative_url }}" defer></script>
 {% endif %}
+<script src="{{ '/assets/js/theme.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/app.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/accessibility.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/security.js' | relative_url }}" defer></script>
