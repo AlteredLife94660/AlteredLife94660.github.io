@@ -1,16 +1,22 @@
 const Theme = (() => {
   const root = document.documentElement;
   const toggleBtn = document.getElementById('theme-toggle');
+  let initialized = false;
 
   const init = () => {
-    if (toggleBtn) toggleBtn.addEventListener('click', toggleTheme);
+    if (!toggleBtn || initialized) return;
+    initialized = true;
+    toggleBtn.addEventListener('click', toggleTheme);
   };
 
   const toggleTheme = () => {
-    const current = root.getAttribute('data-theme');
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     root.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
+    try {
+      localStorage.setItem('theme', next);
+    } catch (error) {
+      // Theme still works for this page view when storage is unavailable.
+    }
   };
 
   return { init };

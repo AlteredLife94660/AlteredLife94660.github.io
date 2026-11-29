@@ -1,106 +1,66 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // --- Accessibility Controls ---
+  const root = document.documentElement;
   const fontSizeInput = document.getElementById('font-size');
   const fontSelectInput = document.getElementById('font-select');
-  const themeColorInput = document.getElementById('theme-color');
-  const themeColorInput2 = document.getElementById('theme-color2');
-  const themeToggleBtn = document.getElementById('theme-toggle');
+  const primaryColorInput = document.getElementById('theme-color');
+  const secondaryColorInput = document.getElementById('theme-color2');
 
-  // --- Apply saved preferences immediately ---
-  const savedFontSize = localStorage.getItem('fontSize');
-  const savedFontSelect = localStorage.getItem('fontSelect');
-  const savedThemeColor = localStorage.getItem('themeColor');
-  const savedThemeColor2 = localStorage.getItem('themeColor2');
-  const savedTheme = localStorage.getItem('theme');
-
-  if (savedFontSize) {
-    document.documentElement.style.fontSize = savedFontSize + 'px';
-    if (fontSizeInput) fontSizeInput.value = savedFontSize;
-  }
-
-  if (savedFontSelect) {
-    document.documentElement.style.setProperty('--font-family-main', savedFontSelect);
-    if (fontSelectInput) fontSelectInput.value = savedFontSelect;
-  }
-
-  if (savedThemeColor) {
-    document.documentElement.style.setProperty('--color-primary', savedThemeColor);
-    if (themeColorInput) themeColorInput.value = savedThemeColor;
-  }
-  
-  if (savedThemeColor2) {
-    document.documentElement.style.setProperty('--color-secondary', savedThemeColor2);
-    if (themeColorInput2) themeColorInput2.value = savedThemeColor2;
-  }
-  
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }
-
-  // --- Update UI Function ---
-  const updateUI = () => {
-    // Sidebar
-    document.querySelectorAll('.sidebar, .sidebar__nav-link').forEach(el => {
-      el.style.transition = `all var(--transition-speed) ease`;
-    });
-
-    // Calendar
-    document.querySelectorAll('.calendar, .calendar__day, .calendar__day-header').forEach(el => {
-      el.style.transition = `all var(--transition-speed) ease`;
-    });
-
-    // Other content
-    document.querySelectorAll('.content, .container').forEach(el => {
-      el.style.transition = `all var(--transition-speed) ease`;
-    });
+  const getPreference = key => {
+    try { return localStorage.getItem(key); } catch (error) { return null; }
+  };
+  const setPreference = (key, value) => {
+    try { localStorage.setItem(key, value); } catch (error) { /* Optional preference persistence. */ }
   };
 
-  updateUI();
+  const fontSize = getPreference('fontSize');
+  const fontFamily = getPreference('fontSelect');
+  const primary = getPreference('themeColor');
+  const secondary = getPreference('themeColor2');
+  const theme = getPreference('theme');
 
-  // --- Event Listeners ---
-  if (fontSizeInput) {
-    fontSizeInput.addEventListener('input', e => {
-      const value = e.target.value;
-      document.documentElement.style.fontSize = value + 'px';
-      localStorage.setItem('fontSize', value);
-      updateUI();
-    });
+  if (fontSize && /^(1[0-9]|2[0-9]|30)$/.test(fontSize)) {
+    root.dataset.a11yFontSize = fontSize;
+    if (fontSizeInput) fontSizeInput.value = fontSize;
   }
+  if (fontFamily && ['default', 'stylish', 'dyslexia', 'arial'].includes(fontFamily)) {
+    root.dataset.a11yFont = fontFamily;
+    if (fontSelectInput) fontSelectInput.value = fontFamily;
+  }
+  if (primary && ['purple', 'blue', 'green', 'red', 'teal'].includes(primary)) {
+    root.dataset.a11yPrimary = primary;
+    if (primaryColorInput) primaryColorInput.value = primary;
+  }
+  if (secondary && ['blue', 'teal', 'green', 'purple', 'orange'].includes(secondary)) {
+    root.dataset.a11ySecondary = secondary;
+    if (secondaryColorInput) secondaryColorInput.value = secondary;
+  }
+  if (theme === 'dark' || theme === 'light') root.setAttribute('data-theme', theme);
 
-  if (fontSelectInput) {
-    fontSelectInput.addEventListener('change', e => {
-      const value = e.target.value;
-          document.documentElement.style.setProperty('--font-family-main', savedFontSelect);
-      localStorage.setItem('fontSelect', value);
-      location.reload();
-    });
-  }
+  if (fontSizeInput) fontSizeInput.addEventListener('input', event => {
+    const value = event.target.value;
+    if (!/^(1[0-9]|2[0-9]|30)$/.test(value)) return;
+    root.dataset.a11yFontSize = value;
+    setPreference('fontSize', value);
+  });
 
-  if (themeColorInput) {
-    themeColorInput.addEventListener('input', e => {
-      const value = e.target.value;
-      document.documentElement.style.setProperty('--color-primary', value);
-      localStorage.setItem('themeColor', value);
-      updateUI();
-    });
-  }
+  if (fontSelectInput) fontSelectInput.addEventListener('change', event => {
+    const value = event.target.value;
+    if (!['default', 'stylish', 'dyslexia', 'arial'].includes(value)) return;
+    root.dataset.a11yFont = value;
+    setPreference('fontSelect', value);
+  });
 
-  if (themeColorInput2) {
-    themeColorInput2.addEventListener('input', e => {
-      const value = e.target.value;
-      document.documentElement.style.setProperty('--color-secondary', value);
-      localStorage.setItem('themeColor2', value);
-      updateUI();
-    });
-  }
-  
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      updateUI();
-    });
-  }
+  if (primaryColorInput) primaryColorInput.addEventListener('change', event => {
+    const value = event.target.value;
+    if (!['purple', 'blue', 'green', 'red', 'teal'].includes(value)) return;
+    root.dataset.a11yPrimary = value;
+    setPreference('themeColor', value);
+  });
+
+  if (secondaryColorInput) secondaryColorInput.addEventListener('change', event => {
+    const value = event.target.value;
+    if (!['blue', 'teal', 'green', 'purple', 'orange'].includes(value)) return;
+    root.dataset.a11ySecondary = value;
+    setPreference('themeColor2', value);
+  });
 });
