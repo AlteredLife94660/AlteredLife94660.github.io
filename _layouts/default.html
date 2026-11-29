@@ -11,13 +11,15 @@
 <meta http-equiv="Content-Security-Policy"
       content="default-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com;
                script-src 'self';
-               style-src 'self' https://fonts.googleapis.com;
-               font-src https://fonts.gstatic.com">
+               style-src 'self' https://fonts.googleapis.com https://cdn.jsdelivr.net;
+               style-src-attr 'unsafe-inline';
+               font-src https://fonts.gstatic.com https://cdn.jsdelivr.net">
 
 <title>{{ page.title }} - {{ site.title }}</title>
 
 <!-- Fonts -->
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Raleway:wght@400;500;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/gh/antijingoist/open-dyslexic/open-dyslexic.css" rel="stylesheet">
 
 <!-- Styles -->
 <link rel="stylesheet" href="{{ '/assets/css/variables.css' | relative_url }}">
@@ -25,6 +27,8 @@
 <link rel="stylesheet" href="{{ '/assets/css/sidebar.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}">
 <link rel="stylesheet" href="{{ '/assets/css/calendar.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/accessibility.css' | relative_url }}">
+<link rel="stylesheet" href="{{ '/assets/css/security.css' | relative_url }}">
 {% if page.url == '/calendar-shareable' %}
 <link rel="stylesheet" href="{{ '/assets/css/calendar_upgrade.css' | relative_url }}">
 {% endif %}
@@ -79,13 +83,13 @@
 
         <div class="control-group">
           <label for="theme-color">Theme Colors</label>
-          <input type="color" id="theme-color" value="#8e44ad">
-          <input type="color" id="theme-color2" value="#3498db">
+          <input type="color" id="theme-color" value="#8e44ad" aria-label="Choose primary theme color">
+          <input type="color" id="theme-color2" value="#3498db" aria-label="Choose secondary theme color">
         </div>
 
         <div class="control-group">
           <label for="theme-toggle">Dark Mode</label>
-          <button id="theme-toggle" class="theme-toggle">Toggle</button>
+          <button id="theme-toggle" class="theme-toggle" type="button">Toggle</button>
         </div>
       </div>
     </section>
