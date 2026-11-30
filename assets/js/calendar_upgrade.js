@@ -118,13 +118,13 @@
     if (!name) {
       elements.code.value = '';
       elements.copy.disabled = true;
-      elements.codeStatus.textContent = 'A valid sudoname is required before a shareable code can be generated.';
+      elements.codeStatus.textContent = 'A valid name is required before a shareable code can be generated.';
       return;
     }
     if (getOwnNameConflict(name)) {
       elements.code.value = '';
       elements.copy.disabled = true;
-      elements.codeStatus.textContent = 'Your sudoname must be different from the sudonames of loaded users.';
+      elements.codeStatus.textContent = 'Your name must be different from the names of loaded users.';
       return;
     }
     elements.code.value = `${VERSION}-${formatCompactDate(startDate)}-${encodeDates(selectedDates)}-${name}`;
@@ -138,7 +138,7 @@
 
   function validateAndParseCode(code) {
     const match = /^(\d+)-(\d{8})-([A-Za-z0-9_-]{14})-([A-Za-z0-9_]{3,24})$/.exec(code);
-    if (!match) throw new Error('Code format is invalid. Expected version, YYYYMMDD start date, 14 encoded characters, and a valid sudoname.');
+    if (!match) throw new Error('Code format is invalid. Expected version, YYYYMMDD start date, 14 encoded characters, and a valid name.');
     if (match[1] !== VERSION) throw new Error(`Unsupported code version “${match[1]}”. This page supports version ${VERSION}.`);
     const dateMatch = /^(\d{4})(\d{2})(\d{2})$/.exec(match[2]);
     const year = Number(dateMatch[1]);
@@ -150,7 +150,7 @@
     }
     if (parsedDate.getDay() !== 0) throw new Error('The start date must be a Sunday.');
     if (!/^[A-Za-z0-9_-]{14}$/.test(match[3])) throw new Error('Encoded dates must be exactly 14 URL-safe Base64 characters.');
-    if (!SUDONAME_PATTERN.test(match[4])) throw new Error('Sudoname must be 3–24 letters, numbers, or underscores.');
+    if (!SUDONAME_PATTERN.test(match[4])) throw new Error('Name must be 3–24 letters, numbers, or underscores.');
     const decoded = decodeDates(match[3], localMidnight(parsedDate));
     return { name: match[4], key: match[4].toLowerCase(), dates: decoded };
   }
@@ -184,7 +184,7 @@
       return;
     }
     if (getValidOwnName() && getValidOwnName().toLowerCase() === parsed.key) {
-      elements.loadStatus.textContent = 'That sudoname is already being used for your own calendar. Choose a different sudoname or load another user.';
+      elements.loadStatus.textContent = 'That name is already being used for your own calendar. Choose a different name or load another user.';
       return;
     }
 
