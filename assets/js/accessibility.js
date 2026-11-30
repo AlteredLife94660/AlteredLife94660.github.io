@@ -1,106 +1,76 @@
 document.addEventListener('DOMContentLoaded', () => {
-  // --- Accessibility Controls ---
+  const root = document.documentElement;
   const fontSizeInput = document.getElementById('font-size');
   const fontSelectInput = document.getElementById('font-select');
-  const themeColorInput = document.getElementById('theme-color');
-  const themeColorInput2 = document.getElementById('theme-color2');
-  const themeToggleBtn = document.getElementById('theme-toggle');
+  const primaryColorInput = document.getElementById('theme-color');
+  const secondaryColorInput = document.getElementById('theme-color2');
 
-  // --- Apply saved preferences immediately ---
-  const savedFontSize = localStorage.getItem('fontSize');
-  const savedFontSelect = localStorage.getItem('fontSelect');
-  const savedThemeColor = localStorage.getItem('themeColor');
-  const savedThemeColor2 = localStorage.getItem('themeColor2');
-  const savedTheme = localStorage.getItem('theme');
+  const fontOptions = new Set([
+    "'Raleway', sans-serif",
+    "'Playfair Display', serif",
+    "'OpenDyslexic', sans-serif",
+    "'Arial', sans-serif"
+  ]);
+  const validHexColor = /^#[0-9a-f]{6}$/i;
 
-  if (savedFontSize) {
-    document.documentElement.style.fontSize = savedFontSize + 'px';
-    if (fontSizeInput) fontSizeInput.value = savedFontSize;
-  }
-
-  if (savedFontSelect) {
-    document.documentElement.style.setProperty('--font-family-main', savedFontSelect);
-    if (fontSelectInput) fontSelectInput.value = savedFontSelect;
-  }
-
-  if (savedThemeColor) {
-    document.documentElement.style.setProperty('--color-primary', savedThemeColor);
-    if (themeColorInput) themeColorInput.value = savedThemeColor;
-  }
-  
-  if (savedThemeColor2) {
-    document.documentElement.style.setProperty('--color-secondary', savedThemeColor2);
-    if (themeColorInput2) themeColorInput2.value = savedThemeColor2;
-  }
-  
-  if (savedTheme) {
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  }
-
-  // --- Update UI Function ---
-  const updateUI = () => {
-    // Sidebar
-    document.querySelectorAll('.sidebar, .sidebar__nav-link').forEach(el => {
-      el.style.transition = `all var(--transition-speed) ease`;
-    });
-
-    // Calendar
-    document.querySelectorAll('.calendar, .calendar__day, .calendar__day-header').forEach(el => {
-      el.style.transition = `all var(--transition-speed) ease`;
-    });
-
-    // Other content
-    document.querySelectorAll('.content, .container').forEach(el => {
-      el.style.transition = `all var(--transition-speed) ease`;
-    });
+  const getPreference = key => {
+    try { return localStorage.getItem(key); } catch (error) { return null; }
+  };
+  const setPreference = (key, value) => {
+    try { localStorage.setItem(key, value); } catch (error) {
+      // Preferences still apply for this visit when storage is unavailable.
+    }
   };
 
-  updateUI();
+  const applyFontSize = value => {
+    const size = Number(value);
+    if (!Number.isInteger(size) || size < 10 || size > 30) return false;
+    root.style.fontSize = `${size}px`;
+    if (fontSizeInput) fontSizeInput.value = String(size);
+    return true;
+  };
 
-  // --- Event Listeners ---
-  if (fontSizeInput) {
-    fontSizeInput.addEventListener('input', e => {
-      const value = e.target.value;
-      document.documentElement.style.fontSize = value + 'px';
-      localStorage.setItem('fontSize', value);
-      updateUI();
-    });
-  }
+  const applyFont = value => {
+    if (!fontOptions.has(value)) return false;
+    root.style.setProperty('--font-family-main', value);
+    if (fontSelectInput) fontSelectInput.value = value;
+    return true;
+  };
 
-  if (fontSelectInput) {
-    fontSelectInput.addEventListener('change', e => {
-      const value = e.target.value;
-          document.documentElement.style.setProperty('--font-family-main', savedFontSelect);
-      localStorage.setItem('fontSelect', value);
-      location.reload();
-    });
-  }
+  const applyColor = (input, value, property) => {
+    if (!input || !validHexColor.test(value)) return false;
+    root.style.setProperty(property, value);
+    input.value = value;
+    return true;
+  };
 
-  if (themeColorInput) {
-    themeColorInput.addEventListener('input', e => {
-      const value = e.target.value;
-      document.documentElement.style.setProperty('--color-primary', value);
-      localStorage.setItem('themeColor', value);
-      updateUI();
-    });
-  }
+  const savedSize = getPreference('fontSize');
+  const savedFont = getPreference('fontSelect');
+  const savedPrimary = getPreference('themeColor');
+  const savedSecondary = getPreference('themeColor2');
 
-  if (themeColorInput2) {
-    themeColorInput2.addEventListener('input', e => {
-      const value = e.target.value;
-      document.documentElement.style.setProperty('--color-secondary', value);
-      localStorage.setItem('themeColor2', value);
-      updateUI();
-    });
-  }
-  
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      const currentTheme = document.documentElement.getAttribute('data-theme');
-      const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', newTheme);
-      localStorage.setItem('theme', newTheme);
-      updateUI();
-    });
-  }
+  if (savedSize) applyFontSize(savedSize);
+  if (savedFont) applyFont(savedFont);
+  if (savedPrimary) applyColor(primaryColorInput, savedPrimary, '--color-primary');
+  if (savedSecondary) applyColor(secondaryColorInput, savedSecondary, '--color-secondary');
+
+  if (fontSizeInput) fontSizeInput.addEventListener('input', event => {
+    const value = event.target.value;
+    if (applyFontSize(value)) setPreference('fontSize', String(Number(value)));
+  });
+
+  if (fontSelectInput) fontSelectInput.addEventListener('change', event => {
+    const value = event.target.value;
+    if (applyFont(value)) setPreference('fontSelect', value);
+  });
+
+  if (primaryColorInput) primaryColorInput.addEventListener('input', event => {
+    const value = event.target.value;
+    if (applyColor(primaryColorInput, value, '--color-primary')) setPreference('themeColor', value);
+  });
+
+  if (secondaryColorInput) secondaryColorInput.addEventListener('input', event => {
+    const value = event.target.value;
+    if (applyColor(secondaryColorInput, value, '--color-secondary')) setPreference('themeColor2', value);
+  });
 });
