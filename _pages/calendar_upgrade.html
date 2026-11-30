@@ -8,18 +8,19 @@ permalink: /calendar-shareable
 
 <section class="calendar-upgrade" data-calendar-upgrade aria-labelledby="calendar-upgrade-title">
   <h1 id="calendar-upgrade-title">Shared Calendar</h1>
-  <p class="cu-intro">Select your available dates, export your sharing code to share your availability with other users, import other shared codes to see other users availability. Your selections are cleared when you leave or refresh the page.</p>
+  <p class="cu-intro">This calendar allows collaboration and scheduling assistance. You can select dates and export your sharing code, or import shared codes, to see multiple users availability.</p>
+  <p class="cu-help">Your selections are cleared when you leave or refresh the page.</p>
 
   <section class="cu-calendar-section" aria-labelledby="cu-months-title">
     <h2 id="cu-months-title" class="cu-visually-hidden">Current month and following two months</h2>
-    <p class="cu-help">Select or deselect any visible date. The code represents the 12-week period beginning on the most recent Sunday; dates beyond that period are not encoded.</p>
+    <p class="cu-help">Select or deselect any visible date. You can share your selection by sharing the export code at the bottom.</p>
     <div id="cu-months" class="cu-months" aria-live="polite"></div>
     <div id="cu-legend" class="cu-legend" aria-label="Calendar selection colours"></div>
   </section>
   
   <section class="cu-panel" aria-labelledby="cu-load-title">
     <h2 id="cu-load-title">Import another user's calendar</h2>
-    <p class="cu-help">Paste a code to view that user's selections. You can load up to 12 other users at once.</p>
+    <p class="cu-help">Paste a shared code to view that user's selections. You can load up to 12 other users at once.</p>
     <form id="cu-load-form" class="cu-load-row" novalidate>
       <label class="cu-visually-hidden" for="cu-load-input">Shareable calendar code</label>
       <input id="cu-load-input" type="text" autocomplete="off" placeholder="Paste a calendar code">
