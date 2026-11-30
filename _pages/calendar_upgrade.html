@@ -8,23 +8,17 @@ permalink: /calendar-shareable
 
 <section class="calendar-upgrade" data-calendar-upgrade aria-labelledby="calendar-upgrade-title">
   <h1 id="calendar-upgrade-title">Shared Calendar</h1>
-  <p class="cu-intro">Choose a sudoname, select dates, then copy and share your generated code with other users. Your selections stay in this page only and are cleared when you leave or refresh.</p>
+  <p class="cu-intro">Select your available dates, export your sharing code to share your availability with other users, import other shared codes to see other users availability. Your selections are cleared when you leave or refresh the page.</p>
 
-  <section class="cu-panel" aria-labelledby="cu-share-title">
-    <h2 id="cu-share-title">Your shareable calendar code</h2>
-    <label for="cu-sudoname">Sudoname</label>
-    <input id="cu-sudoname" type="text" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" aria-describedby="cu-name-help cu-code-status">
-    <p id="cu-name-help" class="cu-help">Use 3–24 letters, numbers, or underscores. No spaces or other symbols.</p>
-    <div class="cu-code-row">
-      <label class="cu-visually-hidden" for="cu-generated-code">Generated calendar code</label>
-      <input id="cu-generated-code" type="text" readonly aria-describedby="cu-code-status" placeholder="Enter a valid sudoname to generate your code">
-      <button id="cu-copy-code" type="button" disabled>Copy code</button>
-    </div>
-    <p id="cu-code-status" class="cu-status" aria-live="polite">A valid sudoname is required before a shareable code can be generated.</p>
+  <section class="cu-calendar-section" aria-labelledby="cu-months-title">
+    <h2 id="cu-months-title" class="cu-visually-hidden">Current month and following two months</h2>
+    <p class="cu-help">Select or deselect any visible date. The code represents the 12-week period beginning on the most recent Sunday; dates beyond that period are not encoded.</p>
+    <div id="cu-months" class="cu-months" aria-live="polite"></div>
+    <div id="cu-legend" class="cu-legend" aria-label="Calendar selection colours"></div>
   </section>
-
+  
   <section class="cu-panel" aria-labelledby="cu-load-title">
-    <h2 id="cu-load-title">Load another user's calendar</h2>
+    <h2 id="cu-load-title">Import another user's calendar</h2>
     <p class="cu-help">Paste a code to view that user's selections. You can load up to 12 other users at once.</p>
     <form id="cu-load-form" class="cu-load-row" novalidate>
       <label class="cu-visually-hidden" for="cu-load-input">Shareable calendar code</label>
@@ -34,12 +28,19 @@ permalink: /calendar-shareable
     <p id="cu-load-status" class="cu-status" aria-live="polite"></p>
     <div id="cu-user-list" class="cu-user-list" aria-label="Loaded users"></div>
   </section>
-
-  <section class="cu-calendar-section" aria-labelledby="cu-months-title">
-    <h2 id="cu-months-title" class="cu-visually-hidden">Current month and following two months</h2>
-    <p class="cu-help">Select or deselect any visible date. The code represents the 12-week period beginning on the most recent Sunday; dates beyond that period are not encoded.</p>
-    <div id="cu-months" class="cu-months" aria-live="polite"></div>
-    <div id="cu-legend" class="cu-legend" aria-label="Calendar selection colours"></div>
+  
+  <section class="cu-panel" aria-labelledby="cu-share-title">
+    <h2 id="cu-share-title">Export your calendar code</h2>
+    <label for="cu-sudoname">Name</label>
+    <input id="cu-sudoname" type="text" autocomplete="off" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" aria-describedby="cu-name-help cu-code-status">
+    <p id="cu-name-help" class="cu-help">Use 3–24 letters, numbers, or underscores. No spaces or other symbols.</p>
+    <div class="cu-code-row">
+      <label class="cu-visually-hidden" for="cu-generated-code">Generated calendar code</label>
+      <input id="cu-generated-code" type="text" readonly aria-describedby="cu-code-status" placeholder="Enter a valid name to generate your code">
+      <button id="cu-copy-code" type="button" disabled>Copy code</button>
+    </div>
+    <p id="cu-code-status" class="cu-status" aria-live="polite">A valid name is required before a shareable code can be generated.</p>
   </section>
+  
 </section>
 <script src="{{ '/assets/js/calendar_upgrade.js' | relative_url }}" defer></script>
